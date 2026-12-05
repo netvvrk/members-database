@@ -1,6 +1,6 @@
 source "https://rubygems.org"
 
-ruby "3.3.3"
+ruby "3.3.14"
 
 gem "bootsnap", require: false
 gem "bootstrap_form"

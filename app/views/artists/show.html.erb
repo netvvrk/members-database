@@ -49,9 +49,9 @@
         </svg>
       </a>
     </div>
-    <% if @profile.cv.attached? && @profile.cv.persisted? %>
+    <% if (cv_url = @profile.cv_url) %>
       <div class="my-3">
-        <a href="<%= @profile.cv.url %>" target="_blank" class="block tw-btn-secondary text-center w-32">CV</a>
+        <a href="<%= cv_url %>" target="_blank" class="block tw-btn-secondary text-center w-32">CV</a>
       </div>
     <% end %>
   </div>
