@@ -15,12 +15,26 @@ class Profile < ApplicationRecord
   MAX_AVATAR_SIZE = 25
   MAX_CV_SIZE = 25
 
+  # Returns nil when the CV is missing or its upload never reached storage
+  # (e.g. a 0-byte blob with no ImageKit file), instead of raising.
+  def cv_url
+    return unless cv.attached? && cv.blob.byte_size.to_i.positive?
+
+    cv.url
+  rescue => e
+    Rails.logger.warn("Profile #{id} CV url failed: #{e.class}: #{e.message}")
+    nil
+  end
+
   private
 
   def cv_size_and_format
     if cv.attached?
       if cv.content_type != "application/pdf"
         errors.add(:cv, "Must be a PDF")
+      end
+      if cv.byte_size.zero?
+        errors.add(:cv, "File is empty")
       end
       if cv.byte_size > MAX_CV_SIZE.megabytes
         errors.add(:cv, "Must be under #{MAX_CV_SIZE}MB")
